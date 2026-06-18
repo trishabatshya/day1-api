@@ -4,7 +4,6 @@ from typing import Optional
 
 app = FastAPI()
 
-# In-memory storage for now (no database yet — that is Day 2)
 items: dict = {}
 next_id: int = 1
 
@@ -41,3 +40,7 @@ def get_item(item_id: int):
     if item_id not in items:
         raise HTTPException(status_code=404, detail=f"Item {item_id} not found")
     return items[item_id]
+
+@app.get("/items")
+def list_items():
+    return list(items.values())
